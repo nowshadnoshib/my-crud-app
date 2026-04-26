@@ -1,0 +1,30 @@
+<h1 class="text-center">Students Table</h1>
+
+<div class="add">
+<a href="/add" type="button" class="btn btn-primary">Add Student</a>
+</div>
+
+<div class="container">
+<table class="table">
+    <tr class="table-dark">
+        <th>Name</th>
+        <th>Roll</th>
+        <th>Address</th>
+        <th>Mobile</th>
+        <th>Action</th>
+    </tr>
+    {{#each students}}
+    <tr>
+        <td>{{this.Name}}</td>
+        <td>{{this.Roll}}</td>
+        <td>{{this.Address}}</td>
+        <td>{{this.Mobile}}</td>
+        <td>
+            <a href="/edit/{{this.id}}" type="button" class="btn btn-primary">Edit</a>
+            <a href="/delete/{{this.id}}" type="button" class="btn btn-danger" onclick="return confirm('Are you sure to delete?')">Delete</a>
+        </td>
+    </tr>
+    {{/each}}
+</table>
+</div>
+
